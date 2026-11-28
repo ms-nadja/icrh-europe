@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Journals – ICRH Europe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#225491',
+          navydeep: '#173A63',
+          gold: '#F2B743',
+          golddeep: '#B9800C',
+          slateblue: '#7C92BE',
+          powder: '#C4CEE2',
+          indigo: '#3A305D',
+          paper: '#F6F8FB',
+          ink: '#182437',
+          inksoft: '#4E5C72',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          sans: ['Inter', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root { --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: #182437; background: #F6F8FB; }
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  p { line-height: 1.7; }
+
+  .bg-grain { position: relative; isolation: isolate; }
+  .bg-grain::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 1px 2px rgba(23,58,99,0.06), 0 8px 20px -8px rgba(34,84,145,0.22);
+  }
+  .shadow-floating {
+    box-shadow: 0 4px 10px -2px rgba(23,58,99,0.10), 0 24px 56px -16px rgba(23,58,99,0.35);
+  }
+  .shadow-gold {
+    box-shadow: 0 6px 16px -4px rgba(185,128,12,0.45);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem;
+    padding: 0.85rem 1.6rem; border-radius: 999px;
+    transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), background-color 0.25s ease;
+    will-change: transform;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: #F2B743; color: #173A63; }
+  .btn-gold:hover { background: #F7C666; transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(185,128,12,0.5); }
+  .btn-gold:focus-visible { outline: 2px solid #B9800C; outline-offset: 3px; }
+
+  .btn-outline { border: 1.5px solid rgba(255,255,255,0.55); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); border-color: #fff; }
+  .btn-outline:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  .btn-navy { background: #225491; color: #fff; }
+  .btn-navy:hover { background: #1c4577; transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(34,84,145,0.45); }
+  .btn-navy:focus-visible { outline: 2px solid #225491; outline-offset: 3px; }
+
+  .nav-link { position: relative; color: #4E5C72; font-weight: 500; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+    background: #F2B743; transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .nav-link:hover { color: #173A63; }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-link:focus-visible { outline: 2px solid #225491; outline-offset: 4px; border-radius: 2px; }
+  .nav-link.is-active { color: #173A63; }
+  .nav-link.is-active::after { transform: scaleX(1); background: #F2B743; }
+
+  .card {
+    background: #fff; border-radius: 18px; border: 1px solid rgba(24,36,55,0.06);
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring);
+  }
+
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; }
+  .tag-navy { background: rgba(34,84,145,0.1); color: #225491; }
+  .tag-gold { background: rgba(242,183,67,0.18); color: #B9800C; }
+  .tag-slate { background: rgba(124,146,190,0.16); color: #4E5C72; }
+
+  .theme-pill {
+    font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
+    padding: 0.4rem 0.9rem; border-radius: 999px;
+    background: rgba(34,84,145,0.07); color: #225491;
+    border: 1px solid rgba(34,84,145,0.14);
+    transition: background-color 0.25s ease, transform 0.3s var(--ease-spring);
+  }
+  .theme-pill:hover { background: rgba(242,183,67,0.18); color: #B9800C; border-color: rgba(185,128,12,0.25); transform: translateY(-1px); }
+
+  .pub-link {
+    color: #225491; font-weight: 600;
+    text-decoration: underline; text-decoration-color: rgba(34,84,145,0.3); text-underline-offset: 3px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease;
+  }
+  .pub-link:hover { color: #B9800C; text-decoration-color: rgba(185,128,12,0.5); }
+  .pub-link:focus-visible { outline: 2px solid #225491; outline-offset: 3px; border-radius: 2px; }
+
+  .book-title-link {
+    display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.15rem;
+    color: #173A63; letter-spacing: -0.01em; line-height: 1.3;
+    transition: color 0.25s ease;
+  }
+  .book-title-link:hover { color: #B9800C; }
+  .book-title-link:focus-visible { outline: 2px solid #225491; outline-offset: 3px; border-radius: 2px; }
+
+  .article-title-link {
+    display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem;
+    color: #173A63; line-height: 1.4;
+    transition: color 0.25s ease;
+  }
+  .article-title-link:hover { color: #B9800C; }
+  .article-title-link:focus-visible { outline: 2px solid #225491; outline-offset: 3px; border-radius: 2px; }
+
+  .doc-thumb {
+    display: flex; align-items: center; justify-content: center;
+    background: #F6F8FB; border: 1px solid rgba(24,36,55,0.08); border-radius: 0.375rem;
+  }
+
+  .pub-entry + .pub-entry { border-top: 1px solid rgba(24,36,55,0.07); }
+  .pub-entry[hidden] { display: none; }
+
+  .mobile-panel { transition: opacity 0.3s var(--ease-spring), transform 0.3s var(--ease-spring); }
+  .mobile-panel[data-open="false"] { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  .mobile-panel[data-open="true"] { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  input:focus-visible, a:focus-visible, button:focus-visible { outline-offset: 2px; }
+
+  .search-icon-btn {
+    width: 2.75rem; height: 2.75rem; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    color: #173A63; transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .search-icon-btn:hover { background: rgba(24,36,55,0.06); }
+  .search-icon-btn:focus-visible { outline: 2px solid #225491; outline-offset: 2px; }
+
+  .search-box {
+    position: relative; transition: width 0.35s var(--ease-spring), opacity 0.3s var(--ease-spring); overflow: hidden;
+  }
+  .search-box[data-open="false"] { width: 0; opacity: 0; pointer-events: none; }
+  .search-box[data-open="true"] { width: 280px; opacity: 1; pointer-events: auto; }
+
+  .search-input {
+    width: 280px; padding: 0.65rem 2.5rem 0.65rem 1rem; border-radius: 999px;
+    border: 1.5px solid rgba(24,36,55,0.14); background: #fff; font-size: 0.9rem; color: #182437; font-family: 'Inter', sans-serif;
+  }
+  .search-input:focus { outline: none; border-color: #225491; box-shadow: 0 0 0 4px rgba(34,84,145,0.12); }
+  .search-input::placeholder { color: #9AA6B8; }
+
+  .search-close-btn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: #9AA6B8; padding: 5px; border-radius: 999px;
+    display: flex; transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .search-close-btn:hover { color: #173A63; background: rgba(24,36,55,0.06); }
+  .search-close-btn:focus-visible { outline: 2px solid #225491; outline-offset: 2px; }
+
+  .search-results {
+    position: absolute; top: calc(100% + 10px); right: 0; width: 380px; max-height: 26rem; overflow-y: auto;
+    background: #fff; border-radius: 14px; border: 1px solid rgba(24,36,55,0.08);
+    opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity 0.25s var(--ease-spring), transform 0.25s var(--ease-spring); z-index: 60;
+  }
+  .search-results[data-open="true"] {
+    opacity: 1; transform: translateY(0); pointer-events: auto;
+    box-shadow: 0 4px 10px -2px rgba(23,58,99,0.10), 0 24px 56px -16px rgba(23,58,99,0.35);
+  }
+  .search-result { display: block; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(24,36,55,0.05); transition: background-color 0.2s ease; }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover, .search-result:focus-visible { background: rgba(34,84,145,0.06); outline: none; }
+  .search-result-title { display: block; font-weight: 600; font-size: 0.86rem; color: #173A63; line-height: 1.35; }
+  .search-result-meta { display: block; font-size: 0.75rem; color: #4E5C72; margin-top: 2px; }
+  .search-empty { padding: 1.25rem 1rem; font-size: 0.85rem; color: #4E5C72; text-align: center; }
+
+  .search-results-mobile { max-height: 16rem; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(24,36,55,0.08); background: #fff; }
+  .search-results-mobile:empty { display: none; border: none; }
+
+  .search-target-highlight { animation: search-highlight-flash 1.8s ease-out; border-radius: 12px; }
+  @keyframes search-highlight-flash {
+    0% { background-color: rgba(242,183,67,0.35); box-shadow: 0 0 0 4px rgba(242,183,67,0.35); }
+    100% { background-color: transparent; box-shadow: 0 0 0 4px rgba(242,183,67,0); }
+  }
+
+  /* Filter sidebar */
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #4E5C72; margin-bottom: 0.6rem; display: block;
+  }
+  .filter-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    width: 100%; text-align: left; padding: 0.5rem 0.75rem; border-radius: 8px;
+    font-size: 0.9rem; color: #4E5C72; border-left: 3px solid transparent;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .filter-item:hover { color: #173A63; background: rgba(34,84,145,0.05); }
+  .filter-item:focus-visible { outline: 2px solid #225491; outline-offset: -2px; border-radius: 6px; }
+  .filter-item.is-active { color: #173A63; font-weight: 600; background: rgba(34,84,145,0.07); border-left-color: #F2B743; }
+  .filter-item .count { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: #9AA6B8; }
+  .filter-item.is-active .count { color: #B9800C; }
+
+  .filter-group + .filter-group { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid rgba(24,36,55,0.08); }
+
+  .author-search-wrap { position: relative; }
+  .author-search {
+    width: 100%; padding: 0.55rem 2.25rem 0.55rem 0.75rem; border-radius: 8px;
+    border: 1.5px solid rgba(24,36,55,0.12); background: #F6F8FB; font-size: 0.85rem; color: #182437;
+  }
+  .author-search:focus { outline: none; border-color: #225491; background: #fff; box-shadow: 0 0 0 3px rgba(34,84,145,0.1); }
+  .author-search::placeholder { color: #9AA6B8; }
+  .author-search-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: #9AA6B8; padding: 4px; border-radius: 999px;
+    display: flex; transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .author-search-clear:hover { color: #173A63; background: rgba(24,36,55,0.08); }
+  .author-search-clear[hidden] { display: none; }
+
+  .section-heading-row { display: flex; align-items: center; justify-content: space-between; }
+  .empty-state { padding: 2.5rem 1rem; text-align: center; color: #9AA6B8; font-size: 0.9rem; }
+  .empty-state[hidden] { display: none; }
+  .no-results-note { padding: 1.5rem; text-align: center; color: #9AA6B8; font-size: 0.85rem; }
+
+  /* Journal abstracts */
+  .pub-abstract { margin-top: 0.75rem; }
+  .pub-abstract > summary {
+    display: inline-block; cursor: pointer; list-style: none; user-select: none;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #225491; background: rgba(34,84,145,0.07); border: 1px solid rgba(34,84,145,0.14);
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem; border-radius: 999px;
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .pub-abstract > summary::-webkit-details-marker { display: none; }
+  .pub-abstract > summary:hover { background: rgba(242,183,67,0.18); color: #B9800C; border-color: rgba(185,128,12,0.25); transform: translateY(-1px); }
+  .pub-abstract > summary:focus-visible { outline: 2px solid #225491; outline-offset: 2px; }
+  .pub-abstract > summary:active { transform: scale(0.97); }
+  .pub-abstract-chevron { display: inline-block; vertical-align: -1px; margin-right: 0.4rem; transition: transform 0.3s var(--ease-spring); }
+  .pub-abstract[open] .pub-abstract-chevron { transform: rotate(90deg); }
+  .pub-abstract-body {
+    margin-top: 0.85rem; padding-left: 1rem; border-left: 2px solid rgba(242,183,67,0.6);
+    max-width: 48rem; font-size: 0.92rem; color: #4E5C72; line-height: 1.7;
+  }
+  .pub-abstract-pending {
+    margin-top: 0.75rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.06em; text-transform: uppercase; color: #9AA6B8;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-ink/5">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-20">
+      <a href="../index.html" class="flex items-center gap-3 group">
+        <img src="../assets/img/icrh-logo.png" alt="ICRH Europe" class="h-11 w-11 transition-transform duration-300" style="transition-timing-function: var(--ease-spring);">
+        <span class="font-display font-semibold text-lg text-navydeep">ICRH <span class="text-navy">Europe</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9">
+        <a href="../publications.html" class="nav-link is-active">Publications</a>
+        <a href="../events.html" class="nav-link">Events</a>
+        <a href="../research.html" class="nav-link">Research</a>
+        <a href="../about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-2">
+        <div id="searchWrap" class="relative flex items-center">
+          <div id="searchBox" data-open="false" class="search-box">
+            <input id="searchInput" type="text" placeholder="Search the site…" class="search-input" autocomplete="off">
+            <button id="searchClose" aria-label="Close search" class="search-close-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <button id="searchToggle" aria-label="Search the site" aria-expanded="false" class="search-icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+          </button>
+          <div id="searchResults" class="search-results" data-open="false"></div>
+        </div>
+        <a href="https://www.linkedin.com/groups/13196156/" target="_blank" rel="noopener" data-connect-link class="btn btn-gold shadow-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class="shrink-0"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect with us<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>
+      </div>
+
+      <div class="flex items-center gap-1 md:hidden -mr-2">
+        <button id="mobileSearchBtn" aria-label="Search the site" class="p-2 text-navydeep">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+        </button>
+        <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false" class="p-2 text-navydeep">
+          <svg id="menuIcon" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 8h18M4 13h18M4 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobilePanel" data-open="false" class="mobile-panel md:hidden absolute top-20 left-0 right-0 bg-paper border-b border-ink/5 shadow-elevated">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-5">
+      <div class="relative">
+        <input id="mobileSearchInput" type="text" placeholder="Search the site…" class="search-input" autocomplete="off" style="width:100%;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA6B8" stroke-width="2" style="position:absolute; right:14px; top:50%; transform:translateY(-50%); pointer-events:none;"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+      </div>
+      <div id="mobileSearchResults" class="search-results-mobile"></div>
+      <a href="../publications.html" class="nav-link is-active">Publications</a>
+      <a href="../events.html" class="nav-link">Events</a>
+      <a href="../research.html" class="nav-link">Research</a>
+      <a href="../about.html" class="nav-link">About</a>
+      <a href="https://www.linkedin.com/groups/13196156/" target="_blank" rel="noopener" data-connect-link class="btn btn-gold shadow-gold w-full mt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class="shrink-0"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect with us<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="bg-grain relative overflow-hidden" style="background: radial-gradient(120% 140% at 15% -10%, #2C63A8 0%, #173A63 55%, #14294A 100%);">
+  <div class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-24 relative z-10">
+    <a href="../publications.html" class="inline-flex items-center gap-2 text-sm text-powder/80 hover:text-white transition-colors mb-6">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      Publications
+    </a>
+    <span class="tag tag-gold inline-block mb-6" style="background:rgba(242,183,67,0.16); color:#F2B743;">Updated for 2026</span>
+    <h1 class="text-4xl sm:text-5xl font-bold text-white leading-[1.05] mb-6">Journals</h1>
+    <p class="text-lg text-powder max-w-2xl" style="line-height:1.7;">
+      Academic journal articles on internal communication by researchers based in Europe. Filter by year or author using the panel on the left.
+    </p>
+  </div>
+</section>
+
+<!-- Filterable content -->
+<div class="max-w-7xl mx-auto px-6 py-14 md:py-16 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10 lg:gap-14">
+
+  <!-- Sidebar -->
+  <aside class="lg:sticky lg:top-28 self-start">
+    <div class="card shadow-elevated p-5">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="font-display font-semibold text-navydeep text-sm">Filter</h3>
+        <button id="clearFilters" class="text-xs font-medium text-navy hover:text-golddeep transition-colors" hidden>Clear all</button>
+      </div>
+
+      <div class="filter-group mt-4">
+        <span class="filter-label">Year</span>
+        <div id="yearFilters" class="flex flex-col gap-0.5">
+          <button class="filter-item is-active" data-filter-year="all">All years</button>
+          <button class="filter-item" data-filter-year="2026">2026</button>
+          <button class="filter-item" data-filter-year="2025">2025</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Author</span>
+        <div class="author-search-wrap">
+          <input id="authorSearch" type="text" placeholder="Search author…" class="author-search" autocomplete="off">
+          <button id="authorSearchClear" aria-label="Clear author search" class="author-search-clear" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Results -->
+  <main>
+
+    <!-- Journal articles -->
+    <section id="journal-articles" class="scroll-mt-20">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-11 h-11 rounded-lg bg-navy/10 flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#225491" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-semibold text-navydeep">Journal articles</h2>
+      </div>
+
+      <p class="text-inksoft max-w-3xl mb-6" style="line-height:1.7;">The following list of academic journal articles emphasises the increasing volume of research being conducted in Europe. Articles are shown in alphabetical order of authors.</p>
+
+      <div class="card shadow-elevated p-5 md:p-6 border-l-4 text-sm text-inksoft mb-8" style="border-left-color:#F2B743;">
+        Journal articles are often only freely available to people who have access via universities. The links shown will provide a summary only of the research and findings.
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-10">
+        <span class="theme-pill">Appreciation</span>
+        <span class="theme-pill">Digital Communication</span>
+        <span class="theme-pill">Diversity Communication</span>
+        <span class="theme-pill">Employee Activism</span>
+        <span class="theme-pill">Informal Communication</span>
+        <span class="theme-pill">Internal Communication Satisfaction</span>
+        <span class="theme-pill">Internal Social Media</span>
+        <span class="theme-pill">Storytelling</span>
+        <span class="theme-pill">Voice</span>
+      </div>
+
+      <!--
+        Each entry: id="articles-N" (used by site search), data-year and data-authors (used by the filters),
+        then title link, authors – year, journal, and its abstract in <details class="pub-abstract">.
+        Entries still waiting for abstract text use <p class="pub-abstract-pending" data-abstract="pending">.
+        Sample sizes are always italic: (<em>N</em> = 1,043), (<em>n</em> = 11).
+      -->
+      <div class="card shadow-elevated p-6 md:p-8">
+
+        <div id="articles-1" class="pub-entry py-5 first:pt-0 scroll-mt-24" data-year="2026" data-authors="brugman groten">
+          <a href="https://www.emerald.com/ccij/article/31/7/62/1384603/Does-more-say-more-Organizational-heritage" target="_blank" rel="noopener" class="article-title-link mb-1">Does more say more? Organizational heritage storytelling and the amount of historic information</a>
+          <p class="text-sm text-inksoft">Brugman, B. C. and Groten, M. – 2026</p>
+          <p class="text-sm text-inksoft italic">Corporate Communications: An International Journal</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Does more say more? Organizational heritage storytelling and the amount of historic information</span></summary>
+            <p class="pub-abstract-body">This preregistered study investigated whether heritage storytelling becomes more effective as more of an organization's past is shared. We tested direct effects of increasing the amount of historic information on heritage, reputation, and legitimacy perceptions, as well as indirect effects mediated by credibility and psychological distance.</p>
+          </details>
+        </div>
+        <div id="articles-2" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="cuenca-fontbona estanyol echaburu-mulet">
+          <a href="https://www.tandfonline.com/doi/full/10.1080/1553118X.2026.2622333" target="_blank" rel="noopener" class="article-title-link mb-1">Perspectives and Challenges of Internal Communication: Insights from Senior Management</a>
+          <p class="text-sm text-inksoft">Cuenca-Fontbona, J., Estanyol, E. and Echaburu-Mulet, B. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Strategic Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Perspectives and Challenges of Internal Communication: Insights from Senior Management</span></summary>
+            <p class="pub-abstract-body">Internal communication (IC) has become increasingly vital for aligning teams, strengthening organizational culture, and navigating change. This study explores the strategic contributions of IC, the elements required to achieve its objectives, and the challenges it faces moving forward. The analysis draws on a qualitative longitudinal trend study based on semi-structured interviews with senior managers in Spain, conducted in 2022 (<em>n</em> = 11) and 2024 (<em>n</em> = 13). The findings identify IC as a critical tool in scenarios involving cohesion, change management, talent engagement, and employee well-being. They also reveal a shift toward more digitalized, two-way forms of communication, consistent with evolving organizational models. Senior leaders emphasize IC’s role in supporting transformation, legitimizing leadership, and fostering organizational unity. The study highlights the need to professionalize IC, integrate it into strategic decision-making, and reinforce its capacity to support adaptation in complex environments.</p>
+          </details>
+        </div>
+        <div id="articles-3" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="dahlen">
+          <a href="https://www.emerald.com/ccij/article-abstract/31/3/348/1342734/The-development-of-internal-communication-in" target="_blank" rel="noopener" class="article-title-link mb-1">The development of internal communication in Norway, 1960–1990: from organised to extended liberal (late) modernity</a>
+          <p class="text-sm text-inksoft">Dahlen, O. P. – 2026</p>
+          <p class="text-sm text-inksoft italic">Corporate Communications: An International Journal</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: The development of internal communication in Norway, 1960–1990: from organised to extended liberal (late) modernity</span></summary>
+            <p class="pub-abstract-body">The purpose of this study is to examine the development of internal communication in Norway between 1960 and 1990. It also seeks to provide a plausible explanation for why internal communication became important during this period.</p>
+          </details>
+        </div>
+        <div id="articles-4" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="denner koch viererbl ernst">
+          <a href="https://doi.org/10.1108/JCOM-06-2024-0085" target="_blank" rel="noopener" class="article-title-link mb-1">Feeling connected and informed through informal communication: a quantitative survey on the perceived functions of informal communication in organizations</a>
+          <p class="text-sm text-inksoft">Denner, N., Koch, T., Viererbl, B. and Ernst, A. – 2025</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management, Vol. 29 No. 1, pp. 71-93</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Feeling connected and informed through informal communication: a quantitative survey on the perceived functions of informal communication in organizations</span></summary>
+            <p class="pub-abstract-body">This study examines the functions of informal communication in organizations. Informal communication can be characterized as any interaction within an organization in which two or more individuals assume personal roles rather than their professional roles and in which employees do not intend to solve work-related problems. Despite its central role in organizations, a comprehensive understanding of the specific functions of informal communication within workplace dynamics is lacking.</p>
+          </details>
+        </div>
+        <div id="articles-5" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="denner liebold viererbl koch">
+          <a href="https://doi.org/10.1108/CCIJ-03-2025-0060" target="_blank" rel="noopener" class="article-title-link mb-1">Communication managers' perspective on informal communication: risks, opportunities and challenges of remote work environments</a>
+          <p class="text-sm text-inksoft">Denner, N., Liebold, C., Viererbl, B and Koch, T. – 2026</p>
+          <p class="text-sm text-inksoft italic">Corporate Communications: An International Journal</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Communication managers' perspective on informal communication: risks, opportunities and challenges of remote work environments</span></summary>
+            <p class="pub-abstract-body">The study explores informal communication from the perspective of communication managers, aiming to understand their perceptions of these interactions. It examines the opportunities and risks associated with informal communication and investigates the measures organizations implement to encourage such interactions. Additionally, the study explores how informal communication can be nurtured in remote work environments.</p>
+          </details>
+        </div>
+        <div id="articles-6" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="gode madsen">
+          <a href="https://journals.sagepub.com/doi/full/10.1177/23294884261460018" target="_blank" rel="noopener" class="article-title-link mb-1">Puzzlements, Proposals, and Questions: Constructing Communicative Coworkership on Internal Social Media</a>
+          <p class="text-sm text-inksoft">Gode, H. E. and Madsen, V. T. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Business Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Puzzlements, Proposals, and Questions: Constructing Communicative Coworkership on Internal Social Media</span></summary>
+            <p class="pub-abstract-body">This paper explores how communicative coworkership is enacted in relation to colleagues on internal social media (ISM) in a Danish hospital. The study conducts a multi-level discourse analysis of 142 posts and 534 comments shared by employees on the hospital’s ISM during the Covid-19 pandemic. The study demonstrates how employees discursively construct communicative coworkership on ISM, and extends the understanding of communicative coworkership and organizational agency. Communicative coworkership is an inherent part of modern organizations, and especially valuable during a crisis. Consequently, organizations should nurture communicative coworkership by providing an ISM arena where employees can share thoughts, frustrations and knowledge with each other. This study adds to the emerging research on communicative coworkership by showing how it is discursively constructed on ISM between employees.</p>
+          </details>
+        </div>
+        <div id="articles-7" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="hagelstein wahl stranzl einwiller ruppel">
+          <a href="https://www.sciencedirect.com/org/science/article/pii/S1363254X25000240" target="_blank" rel="noopener" class="article-title-link mb-1">Communicating appreciation in the workplace: importance and perception of appreciation from managers and co-workers and its effects on organisational citizenship behaviour</a>
+          <p class="text-sm text-inksoft">Hagelstein, J., Wahl, I., Stranzl, J., Einwiller, S. and Ruppel, C. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Communicating appreciation in the workplace: importance and perception of appreciation from managers and co-workers and its effects on organisational citizenship behaviour</span></summary>
+            <p class="pub-abstract-body">To strengthen relationships with their employees, organisations should encourage the appreciation of work performance and personal characteristics/qualities among managers and co-workers. Thus, this study analyses how much appreciation employees receive from managers and co-workers, how important various reasons for appreciation are to employees, and how often they perceive appreciation for these reasons. Furthermore, the effects of receiving appreciation from managers and co-workers on different forms of organisational citizenship behaviour (OCB) are examined.</p>
+          </details>
+        </div>
+        <div id="articles-8" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="heide simonsson">
+          <a href="https://www.emerald.com/ccij/article/doi/10.1108/CCIJ-03-2026-0102/1391570/Informal-communication-in-hybrid-working-life-a" target="_blank" rel="noopener" class="article-title-link mb-1">Informal communication in hybrid working life: a blind spot in internal communication</a>
+          <p class="text-sm text-inksoft">Heide, M. and Simonsson, C. – 2026</p>
+          <p class="text-sm text-inksoft italic">Corporate Communications: An International Journal</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Informal communication in hybrid working life: a blind spot in internal communication</span></summary>
+            <p class="pub-abstract-body">This article advances understanding of internal communication in hybrid organizations by examining how informal communication practices are reconfigured across digital and physical contexts. It addresses two research questions: (1) how managers and coworkers experience informal communication in hybrid settings and changes in its conditions and (2) what new forms of informal communication emerge.</p>
+          </details>
+        </div>
+        <div id="articles-9" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="holster nikolic heide">
+          <a href="https://www.emerald.com/ccij/article/31/7/125/1391571/Shouting-straight-into-space-enablers-and-barriers" target="_blank" rel="noopener" class="article-title-link mb-1">"Shouting straight into space": enablers and barriers of voicing in digital meetings</a>
+          <p class="text-sm text-inksoft">Holster, E., Nikolic, M. and Heide, M. – 2026</p>
+          <p class="text-sm text-inksoft italic">Corporate Communications: An International Journal</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: "Shouting straight into space": enablers and barriers of voicing in digital meetings</span></summary>
+            <p class="pub-abstract-body">The aim of this article is to develop new and deeper insights into coworker voicing in digital meetings by examining coworkers' experiences and perceptions as well as digital dynamics, this research provides a deeper, contextual understanding of the communicative dynamics in digital organizational settings. From this aim, we have formulated the following research questions: “How is coworker voicing shaped in digital meetings?” and “How do they experience voicing in this context?”</p>
+          </details>
+        </div>
+        <div id="articles-10" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="koch haber denner viererbl">
+          <a href="https://www.sciencedirect.com/org/science/article/abs/pii/S1363254X26000052" target="_blank" rel="noopener" class="article-title-link mb-1">Perceptions of informal communication in the workplace: why chatty colleagues seem friendly but less competent</a>
+          <p class="text-sm text-inksoft">Koch, T., Haber, S., Denner, N. and Viererbl, B. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Perceptions of informal communication in the workplace: why chatty colleagues seem friendly but less competent</span></summary>
+            <p class="pub-abstract-body">Informal communication plays a vital role in workplace functioning, yet research has largely overlooked how it shapes colleagues' perceptions of those who engage in it. This study addresses this gap by examining how the frequency and depth of informal conversations influence evaluations of the communicator and their perceived job performance.</p>
+          </details>
+        </div>
+        <div id="articles-11" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="miller shank johansson grandien">
+          <a href="https://www.tandfonline.com/doi/full/10.1080/1553118X.2026.2633612" target="_blank" rel="noopener" class="article-title-link mb-1">Nordic Values in Organizational Communication Maturity: Conceptualization and Measurement</a>
+          <p class="text-sm text-inksoft">Miller, V. D., Shank, S. E., Jr, Johansson, C. and Grandien, C. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Strategic Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Nordic Values in Organizational Communication Maturity: Conceptualization and Measurement</span></summary>
+            <p class="pub-abstract-body">This study investigates the presence of Nordic communication values in seven Swedish organizations using a communication maturity survey instrument. From a sample of communication professionals, managers, and coworkers (<em>N</em> = 2,747), findings consistently supported a sixfactor solution akin to the purported values. Notably, members’ understanding and interpretations of a communicative organization depended upon their role, with coworkers most strongly associating communicative leadership practices with perceptions of the communication climate. Managers’ perceptions of communicative leadership practices were aligned with their own communication competence, whereas professionals most strongly linked communicative leadership practices with perceptions of communication climate and their communication department’s functioning.</p>
+          </details>
+        </div>
+        <div id="articles-12" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="ned wahl einwiller">
+          <a href="https://www.tandfonline.com/doi/full/10.1080/13527266.2026.2705918" target="_blank" rel="noopener" class="article-title-link mb-1">Employee activism: A situational and communicative perspective</a>
+          <p class="text-sm text-inksoft">Ned, N-S., Wahl, I. and Einwiller, S. A. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal Of Marketing Communications</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Employee activism: A situational and communicative perspective</span></summary>
+            <p class="pub-abstract-body">This study examines the situational antecedents of employee activism intentions and links them to symmetrical internal communication as a relevant contextual factor. Focusing on the hot issue of sexual harassment in the workplace and employees’ externally directed activism intentions, this study provides insightful findings for both public relations scholars and practitioners. Data was obtained with an online survey from 530 employees working in the United States and analysed using structural equation modelling. Results demonstrate that employee activism intentions are strongly influenced by employees’ readiness to engage in information transmission about the alleged problem, which, in turn, is predicted by employees’ situational perceptions (i.e. constraint recognition, involvement recognition, and negative affect). Furthermore, being associated with employees’ situational perceptions, symmetrical internal communication indirectly increases employee activism intentions. This study extends the Situational Theory of Problem Solving (STOPS) within public relations research to the context of employees’ activist behaviour. It further shows that allegations of corporate misconduct must be taken seriously and addressed meaningfully through internal communication to reduce the likelihood of employee activism.</p>
+          </details>
+        </div>
+        <div id="articles-13" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="ravazzani jin conti rachwalski robinson">
+          <a href="https://www.sciencedirect.com/org/science/article/abs/pii/S1363254X25000148" target="_blank" rel="noopener" class="article-title-link mb-1">Seeking social change from the inside out: a cross-country study on employee activism</a>
+          <p class="text-sm text-inksoft">Ravazzani, S., Jin, Y., Conti, S., Rachwalski, A. and Robinson, S. G. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Seeking social change from the inside out: a cross-country study on employee activism</span></summary>
+            <p class="pub-abstract-body">This study examines the emerging issue of employee activism from an organizational perspective while addressing several critical research needs in communication management theory and practice.</p>
+          </details>
+        </div>
+        <div id="articles-14" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="ruck madsen borucka">
+          <p class="article-title-link mb-1" style="color:#182437;">Bouncing Along: Exploring dynamic internal narratives and interactions that enhance organisational resilience in a permacrisis world</p>
+          <p class="text-sm text-inksoft">Ruck, K., Madsen, V. and Borucka, A. – 2026</p>
+          <p class="text-sm text-inksoft italic">EUPRERA Congress Short-Length Paper. Available from the authors.</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Bouncing Along: Exploring dynamic internal narratives and interactions that enhance organisational resilience in a permacrisis world</span></summary>
+            <p class="pub-abstract-body">Resilience is increasingly being considered as essential for organisations in a permacrisis world. As an understanding of organisational resilience evolves beyond “bouncing back” from a setback to continuous adaption and “bouncing forward”, the processes and systems that underpin ongoing employee resilience are increasingly coming more to the fore. The organisational resilience literature is grounded in risk and crisis management that has, traditionally, explored the impact of single large-scale events. This may not fully address polycrisis situations that seriously affect organisations today and a new concept of “bouncing along” is therefore posited in this paper. Despite the potential importance of leadership communication in developing organisational resilience, internal communication and resilience have not, to date been considered in any depth. This paper therefore sets out a research programme focused on dynamic internal narratives and interactions in a study that positions strategic internal communication as a core element of “bouncing along” change communication in a context of continuous disruption.</p>
+          </details>
+        </div>
+        <div id="articles-15" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="sinitsyna argade">
+          <a href="https://doi.org/10.1108/IJOTB-01-2026-0023" target="_blank" rel="noopener" class="article-title-link mb-1">From process to outcomes: rethinking the effectiveness of internal communication</a>
+          <p class="text-sm text-inksoft">Sinitsyna, E. and Argade, P. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Organization Theory &amp; Behavior</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: From process to outcomes: rethinking the effectiveness of internal communication</span></summary>
+            <p class="pub-abstract-body">The purpose of this article is to systematize existing approaches to defining the effectiveness of internal communication and to propose an integrated conceptual framework that combines communication processes, outcomes and organizational context to explain which internal communication can be considered effective.</p>
+          </details>
+        </div>
+        <div id="articles-16" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="sossini">
+          <a href="https://www.sciencedirect.com/org/science/article/pii/S1363254X26000027" target="_blank" rel="noopener" class="article-title-link mb-1">"It leaves a bitter aftertaste": uncovering the tensions of employees' communication engagement and impression vulnerability on social media</a>
+          <p class="text-sm text-inksoft">Sossini, A. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: "It leaves a bitter aftertaste": uncovering the tensions of employees' communication engagement and impression vulnerability on social media</span></summary>
+            <p class="pub-abstract-body">This article problematizes the dominant functionalistic and organization-centric view of employees’ communication engagement on social media and challenges the assumption that such engagement merely reflects managerial success or failure. Adopting an employee-centered, relational approach, the study advances the understanding of employees’ communication engagement by foregrounding the tensions between competing meanings and discursive logics that shape communication (dis)engagement beyond the traditional employee–organization relationship.</p>
+          </details>
+        </div>
+        <div id="articles-17" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="stranzl mazzei simonsson vercic">
+          <a href="https://portal.research.lu.se/en/publications/appreciation-from-a-management-perspective-exploring-the-complexi/" target="_blank" rel="noopener" class="article-title-link mb-1">Appreciation From a Management Perspective: Exploring the Complexity of Managers Communication Responsibility Through a Diary Study</a>
+          <p class="text-sm text-inksoft">Stranzl, J., Mazzei, A., Simonsson, C. and Verčič, A. T. – 2026</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Appreciation From a Management Perspective: Exploring the Complexity of Managers Communication Responsibility Through a Diary Study</span></summary>
+            <p class="pub-abstract-body">Perceiving appreciation at work has positive individual and organizational outcomes. Managers in particular are attributed with responsibility to communicate appreciation to employees and to support cultivating an appreciative working environment. This study aims to provide an in-depth analysis of managers’ communication responsibility based on qualitative diaries conducted in five European countries in 2025. The empirical material offers insights into structural challenges, emphasizes specific critical aspects in communicating appreciation, and explains why managers themselves often feel not appreciated at work (and lack in the appreciation of others). The present study contributes to leadership discourses by offering sensitive insights that enable a reflective debate about formally assigned and intrinsically acknowledged communication responsibility in an organizational context. The chosen design does not allow generalizability; the data is limited to the perspective of managers from big organizations (&lt;250 employees) in Europe.</p>
+          </details>
+        </div>
+        <div id="articles-28" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="stranzl ruppel">
+          <a href="https://doi.org/10.1108/JCOM-12-2023-0133" target="_blank" rel="noopener" class="article-title-link mb-1">Co-creating an appreciative working climate: discussing reasons for appreciation, forms and roles from a communication perspective</a>
+          <p class="text-sm text-inksoft">Stranzl, J. and Ruppel, C. – 2025</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management, Vol. 29 No. 2, pp. 274-296</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Co-creating an appreciative working climate: discussing reasons for appreciation, forms and roles from a communication perspective</span></summary>
+            <p class="pub-abstract-body">In recent years, various socio-political developments have led to changes in the labor market that place high demands on both employees and organizations. Research has shown that strong employee–organization relationships depend partly on employees’ perceptions of appreciation at work for which different communicators are attributed with responsibility. This study draws conclusions for the role of internal communication professionals in co-creating an appreciative working climate by exploring employees’ expectations on what they want to be appreciated for, by identifying forms of appreciation and by stressing the contribution of communication professionals in meeting these expectations.</p>
+          </details>
+        </div>
+        <div id="articles-29" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="svingstedt heide">
+          <a href="https://doi.org/10.1108/JCOM-06-2024-0098" target="_blank" rel="noopener" class="article-title-link mb-1">Service logic – the key to strategic listening: introducing the framework of strategic listening for value creation</a>
+          <p class="text-sm text-inksoft">Svingstedt, A. and Heide, M. – 2025</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management, Vol. 29 No. 5, pp. 18-38</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Service logic – the key to strategic listening: introducing the framework of strategic listening for value creation</span></summary>
+            <p class="pub-abstract-body">Listening is often ignored and not understood as an organizational strategic resource. In this conceptual article, we explain why listening is downplayed by combining the two research fields, namely service management and strategic communication. We propose that organizations embrace service logic as a perspective of managing organizations. Service logic has a stakeholder-centric approach to value creation, which provides excellent prerequisites for two-way communication and listening. Further, we introduce the framework of strategic listening (FSL) to analyze, implement, develop and evaluate listening from a strategic perspective.</p>
+          </details>
+        </div>
+        <div id="articles-30" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="tkalac vercic einwiller tench">
+          <a href="https://journals.sagepub.com/doi/10.1177/23294884251322492" target="_blank" rel="noopener" class="article-title-link mb-1">Developing the Digital Communication Acceptance Scale (DICAS) for Measuring Employee Acceptance of Digital Communication Technologies in the Workplace</a>
+          <p class="text-sm text-inksoft">Tkalac Verčič, A., Einwiller, S., Tench, R. and Verčič, D. – 2025</p>
+          <p class="text-sm text-inksoft italic">International Journal of Business Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Developing the Digital Communication Acceptance Scale (DICAS) for Measuring Employee Acceptance of Digital Communication Technologies in the Workplace</span></summary>
+            <p class="pub-abstract-body">The study explores the impact of Digital Communication Technologies (DCT) on internal communication within organizations, focusing on employee acceptance. It introduces the Digital Communication Acceptance Scale (DICAS) to fill the gap in existing technology acceptance models, such as the Technology Acceptance Model (TAM) and the Unified Theory of Acceptance and Use of Technology (UTAUT), which don’t consider factors critical in the context of internal communication. The research was conducted in three phases: item creation and expert review, exploratory factor analysis (EFA), and confirmatory factor analysis (CFA). Results showed a six-factor model—Interaction Facilitation, Apprehension, Effort Expectancy, Performance Expectancy, Facilitating Conditions, and Social Influence—explaining 79.5% of the variance. Reliability of the scale was confirmed with high internal consistency (α = .918). DICAS allows organizations to assess employee attitudes toward DCT, offering practical insights for improving communication strategies and facilitating smoother digital transformations. The scale also addresses privacy concerns, social dynamics, and organizational support, providing a comprehensive framework to guide future research and practice in digital workplace communication.</p>
+          </details>
+        </div>
+        <div id="articles-31" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="tkalac vercic">
+          <a href="https://doi.org/10.1016/j.pubrev.2025.102587" target="_blank" rel="noopener" class="article-title-link mb-1">The internal communication paradox: Balancing digital convenience with face-to-face satisfaction</a>
+          <p class="text-sm text-inksoft">Tkalac Verčič, A. and Verčič, D. – 2025</p>
+          <p class="text-sm text-inksoft italic">Public Relations Review, Vol. 51, Issue 3, 102587</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: The internal communication paradox: Balancing digital convenience with face-to-face satisfaction</span></summary>
+            <p class="pub-abstract-body">The digital transformation in the workplace means that an increasing proportion of interactions among employees and between employees and management that historically occurred face-to-face are being conducted on-line. While this transformation may bring advantages of convenience, it may also dampen employee satisfaction with internal communication. The present study investigates how strongly digital and face-to-face interactions influence such satisfaction, and how employee attitudes towards digital technology modulate that influence. Data were collected from 104 employees at a large telecommunications company during five consecutive workdays using the diary method. Participants recorded the frequency and quality of their digital and face-to-face interactions, their levels of internal communication satisfaction, and their attitudes towards digital technology. Data were analyzed within the framework of the Media Affordances Perspective, Media Richness Theory, and Unified Theory of Acceptance and Use of Technology. In our sample, higher frequency of communication through individual face-to-face interaction was associated with significantly greater employee satisfaction with internal communication, whereas frequency of communication through group in-person meetings, telephone calls, emails, video calls or instant messaging did not significantly affect satisfaction. Attitudes towards digital technology did not moderate the relationship between frequency of digital or face-to-face communication and satisfaction. These findings underscore the importance of in-person interactions for employee satisfaction even as companies rely increasingly on digital communication channels. Organizations should balance the requirements of digital transformation against employee needs for face-to-face interactions to create and maintain engagement and satisfaction.</p>
+          </details>
+        </div>
+        <div id="articles-32" class="pub-entry py-5 scroll-mt-24" data-year="2025" data-authors="tkalac vercic gerdina">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0363811125000700" target="_blank" rel="noopener" class="article-title-link mb-1">Situational dependence of internal communication channels</a>
+          <p class="text-sm text-inksoft">Tkalac Verčič, A., Verčič, D. and Gerdina, S. – 2025</p>
+          <p class="text-sm text-inksoft italic">Public Relations Review, 51(4)</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Situational dependence of internal communication channels</span></summary>
+            <p class="pub-abstract-body">This study examined the effectiveness of face-to-face and digital channels in internal communication within a large telecommunications company from the perspectives of media richness and affordance. In three experiments, the two types of channels were compared in terms of satisfaction, engagement, emotional and mental fatigue, and retention in contexts in which the topic of communication was emotionally neutral ("healthy eating habits in the workplace") or negative ("unhealthy eating habits observed among employees"). In the neutral context, face-to-face communication fostered engagement with the message and information retention, consistent with its ability to offer richness and immediacy that can enhance impact on the listener. Conversely, video-based digital communication outperformed face-to-face communication in the negative context by reducing emotional intensity and enhancing retention, emphasizing the importance of emotional detachment in effective communication. These findings highlight that the effectiveness of a given channel of internal communication depends on the situation and that face-to-face communication may not always be the most effective channel for emotionally negative situations. Our work demonstrates the need to adopt the employee's perspective when theorizing and implementing internal communication strategies.</p>
+          </details>
+        </div>
+        <div id="articles-18" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="vercic vokic">
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0363811126000834" target="_blank" rel="noopener" class="article-title-link mb-1">Internal communication satisfaction: Introducing the ICSQ short-form scale (ICSQ-S)</a>
+          <p class="text-sm text-inksoft">Verčič, A. T. and Vokić, N. P. – 2026</p>
+          <p class="text-sm text-inksoft italic">Public Relations Review</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Internal communication satisfaction: Introducing the ICSQ short-form scale (ICSQ-S)</span></summary>
+            <p class="pub-abstract-body">This study refines the measurement of internal communication satisfaction by deriving and empirically examining a short-form version of the Internal Communication Satisfaction Questionnaire (ICSQ-S). The original 32-item ICSQ was conceptualized as a multidimensional instrument capturing informational, relational, and contextual aspects of internal communication. Yet, in cumulative empirical research, overall scores are frequently used to represent overall internal communication satisfaction. To examine whether such practice is psychometrically justified, this study draws on cross-national survey data from 1458 employees in Croatia, Italy, Slovenia, and the United Kingdom. Exploratory factor analyses using principal axis factoring and oblique rotation were conducted separately in each national sample. A deliberately stringent loading criterion was applied to identify items demonstrating strong and consistent cross-contextual performance. Across all four language versions, a dominant general factor emerged, accounting for the largest proportion of shared variance in each sample. Thirteen items consistently exceeded the retention threshold in every country and were retained for the short form. The resulting ICSQ-S demonstrates excellent internal consistency across national samples and provides a parsimonious measure of overall internal communication satisfaction. These findings support the use of a global operationalization of internal communication satisfaction when facet-level differentiation is not theoretically required, while preserving the multidimensional conceptualization underlying the full ICSQ. The ICSQ-S offers a concise and cross-nationally robust instrument suited to multiconstruct, comparative, and longitudinal research in public relations and internal communication.</p>
+          </details>
+        </div>
+        <div id="articles-19" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="vercic">
+          <a href="https://instituteforpr.org/how-do-digital-tools-change-the-way-employees-communicate-at-work/" target="_blank" rel="noopener" class="article-title-link mb-1">How Do Digital Tools Change the Way Employees Communicate at Work?</a>
+          <p class="text-sm text-inksoft">Verčič, A. T. and Verčič, D. – 2026</p>
+          <p class="text-sm text-inksoft italic">Institute for Public Relations (IPR)</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: How Do Digital Tools Change the Way Employees Communicate at Work?</span></summary>
+            <p class="pub-abstract-body">Dr. Ana Tkalac Verčič and Dr. Dejan Verčič examined employee interaction and satisfaction with in-person and digital communication mediums.</p>
+          </details>
+        </div>
+        <div id="articles-20" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="vercic">
+          <a href="https://www.tandfonline.com/doi/full/10.1080/1062726X.2026.2630048" target="_blank" rel="noopener" class="article-title-link mb-1">Internal Communication Satisfaction, Engagement, and Life Satisfaction: A Process Model</a>
+          <p class="text-sm text-inksoft">Verčič, A. T. and Verčič, D. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Public Relations Research</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Internal Communication Satisfaction, Engagement, and Life Satisfaction: A Process Model</span></summary>
+            <p class="pub-abstract-body">We develop and test a process model of internal communication in which digital communication acceptance, perceived organizational support, and psychological contract fulfillment predict internal communication satisfaction, which in turn relates to employee engagement and life satisfaction. Using three-wave survey data from employees in Croatia, Slovenia, the United Kingdom, and Italy (<em>N</em> = 1,458), the model shows consistent structural patterns across countries while controlling for personality and cultural orientation. Results show that acceptance of digital tools, perceived organizational support, and fulfilled obligations are strongly associated with higher satisfaction. The findings advance internal communication theory by positioning communication satisfaction as a central mechanism linking organizational and technological factors to engagement and life satisfaction.</p>
+          </details>
+        </div>
+        <div id="articles-21" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wahl einwiller">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0363811126000408" target="_blank" rel="noopener" class="article-title-link mb-1">DEI communication and climate for inclusion in Germany and the U.S.: The mediating role of managerial integrity</a>
+          <p class="text-sm text-inksoft">Wahl, I. and Einwiller, S. A. – 2026</p>
+          <p class="text-sm text-inksoft italic">Public Relations Review</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: DEI communication and climate for inclusion in Germany and the U.S.: The mediating role of managerial integrity</span></summary>
+            <p class="pub-abstract-body">U.S. presidential executive orders (EOs) restricting DEI initiatives impact internal communication, potentially influencing satisfaction with DEI communication, perceptions of managerial integrity and subsequently the climate for minority inclusion. This study examines the effects of organizational communication supporting DEI, employee satisfaction with it, managerial integrity, and inclusion climate and compares the U.S. and the German context. Data were collected via an online survey of employees working in German and U.S. organizations (<em>N</em> = 2051) and analyzed using structural equation modeling. Across both countries, supportive DEI communication fosters employees’ satisfaction with it and both promote a climate for inclusion, partially mediated by perceived managerial integrity. Cross-country comparisons revealed that communication supporting DEI was more strongly related to managerial integrity in Germany, whereas satisfaction with DEI communication was more strongly associated with managerial integrity in the U.S. Furthermore, the link between managerial integrity and the climate for inclusion was stronger in Germany. The mediating effect of managerial integrity was observed only in Germany, not in the U.S. Promoting an inclusive climate and managerial integrity requires organizations to go beyond simply communicating that they support DEI initiatives and to focus on employees’ satisfaction with that communication—particularly in the U.S. Organizations operating in the U.S. need to balance compliance with regulations while still providing communication that resonates with employees’ expectations. This study highlights that DEI communication is a key driver of DEI communication satisfaction, perceived managerial integrity, and the climate of inclusion. The observed cross-country differences are particularly important for multinational organizations.</p>
+          </details>
+        </div>
+        <div id="articles-22" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wahl einwiller">
+          <a href="https://www.emerald.com/jcom/article/doi/10.1108/JCOM-07-2025-0156/1347481/Comparing-employee-appreciation-in-Germany-and-the" target="_blank" rel="noopener" class="article-title-link mb-1">Comparing employee appreciation in Germany and the US</a>
+          <p class="text-sm text-inksoft">Wahl, I. and Einwiller, S. A. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Comparing employee appreciation in Germany and the US</span></summary>
+            <p class="pub-abstract-body">This study explores differences between Germany and the US in terms of employee appreciation. Depending on cultural and labor law differences, employees may differ in how they rate the importance and receipt of appreciation, as well as in the degree to which they feel appreciated for various work-related behaviors and traits. Furthermore, superiors and colleagues might signal different levels of appreciation across countries.</p>
+          </details>
+        </div>
+        <div id="articles-23" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wahl einwiller bartels">
+          <a href="https://journals.sagepub.com/doi/10.1177/08933189251361810" target="_blank" rel="noopener" class="article-title-link mb-1">Fostering Employees' Organizational Identification and Organizational Citizenship Behavior Through Diversity Communication</a>
+          <p class="text-sm text-inksoft">Wahl, I., Einwiller, S. A. and Bartels, J. – 2026</p>
+          <p class="text-sm text-inksoft italic">Management Communication Quarterly</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Fostering Employees' Organizational Identification and Organizational Citizenship Behavior Through Diversity Communication</span></summary>
+            <p class="pub-abstract-body">Communication can enhance employees’ identification with the organization and encourage positive organizational behaviors. As workplace diversity grows, it has become more essential to inform employees about organizational diversity initiatives while ensuring that they perceive the organization’s diversity climate and integrity positively. We conducted an online survey (<em>N</em> = 1,043) showing that if employees are satisfied with diversity communication, perceive a fair diversity climate, and perceive their organization as authentic, they identify stronger with the organization. The results also imply that organizational authenticity contributes the most to organizational identification. Employees who identify with their organization contribute more to it in terms of loyalty, obedience, and participation (i.e., organizational citizenship behavior, OCB). We conclude that simply having a diverse workforce is not sufficient to foster employees’ identification; organizations also need to communicate their fair diversity measures satisfactorily and be authentic, i.e., be true to their words.</p>
+          </details>
+        </div>
+        <div id="articles-24" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wahl einwiller johansen">
+          <a href="https://journals.sagepub.com/doi/full/10.1177/23294884261464146" target="_blank" rel="noopener" class="article-title-link mb-1">How to Measure the Appreciation Climate in an Organization: Development and Validation of the Organizational Appreciation Climate Scale (OACS)</a>
+          <p class="text-sm text-inksoft">Wahl, I., Einwiller, S. A. and Johansen, W. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Business Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: How to Measure the Appreciation Climate in an Organization: Development and Validation of the Organizational Appreciation Climate Scale (OACS)</span></summary>
+            <p class="pub-abstract-body">Communicating appreciation to employees is a simple yet powerful practice. When appreciation is expressed consistently by multiple organizational members, it can foster an organizational appreciation climate that benefits both individuals and organizations. An instrument measuring the organizational appreciation climate enables communication professionals to assess the extent to which appreciation is embedded in their organization and to implement related communication practices accordingly. To assess the organizational appreciation climate, we developed and validated the Organizational Appreciation Climate Scale (OACS). The unidimensional six-item scale demonstrated validity and reliability across five studies in its German, English and Danish versions (total <em>N</em> = 1,350). This paper demonstrates that an appreciation-oriented organizational climate is a measurable and distinct construct, shaped by communication among supervisors and colleagues. The multiple language versions of the OACS enables cross-cultural comparisons. Communication professionals can use the OACS to continuously assess and refine organizational communication, thereby fostering a supportive environment in organizations.</p>
+          </details>
+        </div>
+        <div id="articles-25" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wahl siegel einwiller">
+          <a href="https://journals.sagepub.com/doi/10.1177/23294884241255620" target="_blank" rel="noopener" class="article-title-link mb-1">Blind Spots in Employee Communication Research Regarding LGBT+ and Guidance for Future Research: A Scoping Review of Quantitative Research</a>
+          <p class="text-sm text-inksoft">Wahl, I., Siegel, M. and Einwiller, S. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Business Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Blind Spots in Employee Communication Research Regarding LGBT+ and Guidance for Future Research: A Scoping Review of Quantitative Research</span></summary>
+            <p class="pub-abstract-body">This paper aims to uncover blind spots in research on employee communication regarding LGBT+ to provide guidance for future research. To this end, we conducted a scoping review following the PRISMA-guidelines. A systematic literature search in four databases yielded 3,055 records. Our final sample included 164 publications reporting on 178 quantitative studies (207,181 participants and 3,740 organizations). We extracted information regarding publication details, the content of the record, and the sample from eligible records. Blind spots relate to lacking research (a) outside the U.S., (b) in communication journals, (c) from strong author networks, (d) regarding single LGBT+ dimensions and intersectionality, (e) regarding less obvious forms of employee communication, (f) regarding longitudinal, experimental, research synthesizing, and observational approaches, (g) on other variables than job satisfaction, well-being, or commitment, and (h) on communication theories including LGBT+. For research in the field to thrive, we provide guidance for tackling these blind spots.</p>
+          </details>
+        </div>
+        <div id="articles-26" class="pub-entry py-5 scroll-mt-24" data-year="2026" data-authors="wang ravazzani anton">
+          <a href="https://www.sciencedirect.com/org/science/article/pii/S1363254X2600026X" target="_blank" rel="noopener" class="article-title-link mb-1">Generative AI risks: are European communication professionals ready? A study on individual and organizational readiness</a>
+          <p class="text-sm text-inksoft">Wang, Y., Ravazzani, S. and Anton, A. – 2026</p>
+          <p class="text-sm text-inksoft italic">Journal of Communication Management</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: Generative AI risks: are European communication professionals ready? A study on individual and organizational readiness</span></summary>
+            <p class="pub-abstract-body">Generative artificial intelligence (GenAI) technologies are increasingly being used by both individuals and organizations. However, there is still a lack of in-depth understanding of whether communication professionals are ready to navigate and utilize this disruptive innovation. This study aims to explore how communication professionals perceive GenAI-related risks in the workplace and what is considered important for READINESS in the context of GenAI adoption at the individual and organizational levels.</p>
+          </details>
+        </div>
+        <div id="articles-27" class="pub-entry py-5 last:pb-0 scroll-mt-24" data-year="2026" data-authors="wuersch neher peter maley wong">
+          <a href="https://journals.sagepub.com/doi/pdf/10.1177/23294884251411516" target="_blank" rel="noopener" class="article-title-link mb-1">A matrix approach to developing a digital internal communication strategy</a>
+          <p class="text-sm text-inksoft">Wuersch, L., Neher, A., Peter, M.K., Maley, J.F. and Wong, A. – 2026</p>
+          <p class="text-sm text-inksoft italic">International Journal of Business Communication</p>
+          <details class="pub-abstract">
+            <summary><svg class="pub-abstract-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>Abstract<span class="sr-only">: A matrix approach to developing a digital internal communication strategy</span></summary>
+            <p class="pub-abstract-body">Digital transformation (DT) has reshaped organisations, evolving internal communication (IC) into digital internal communication (DIC). Despite growing interest, there is still a lack of comprehensive frameworks to guide organisations in developing DIC strategies triggered by DT. This study addresses this gap by expanding existing DIC conceptualisations, integrating new elements, such as applied Artificial Intelligence (AI), and incorporating a planned–organic dimension. Using a conceptual approach, the research presents a multidimensional view of DIC as a strategic management function that helps achieve organisational goals. The proposed DIC matrix combines technical elements (digital channels and platforms, policies, applied AI, and informal apps) with social aspects (digital leadership, capability development, culture, and collaboration) along the social–technical and planned–organic axes. This novel approach enriches strategic communication literature and fosters organisational competencies and digital trust, essential for sustainable success. The emerging DIC maturity model provides actionable guidance and a ready-to-use rubric, allowing leaders and communication professionals to design tailored DIC strategies, fully leverage digital tools, and align communication practices with strategic goals.</p>
+          </details>
+        </div>
+
+      </div>
+
+      <p class="no-results-note" data-empty-for="journal-articles" hidden>No journal articles match these filters.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Connect -->
+<section id="join" class="max-w-4xl mx-auto px-6 py-20 md:py-24 text-center scroll-mt-20">
+  <span class="tag tag-navy inline-block mb-5">Stay connected</span>
+  <h2 class="text-3xl md:text-4xl font-semibold text-navydeep mb-4">Get new publications first</h2>
+  <p class="text-lg text-inksoft max-w-xl mx-auto mb-10" style="line-height:1.7;">Connect with us on LinkedIn for new publications, event invitations, and research updates from ICRH Europe.</p>
+  <a href="https://www.linkedin.com/groups/13196156/" target="_blank" rel="noopener" data-connect-link class="btn btn-gold shadow-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class="shrink-0"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect with us<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>
+</section>
+
+<!-- Footer -->
+<footer class="bg-grain relative" style="background:#173A63;">
+  <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+    <div class="grid md:grid-cols-[1.4fr_1fr_1fr] gap-12 mb-14">
+      <div>
+        <a href="../index.html" class="flex items-center gap-3 mb-5">
+          <img src="../assets/img/icrh-logo.png" alt="ICRH Europe" class="h-10 w-10">
+          <span class="font-display font-semibold text-lg text-white">ICRH <span class="text-powder">Europe</span></span>
+        </a>
+        <p class="text-powder/80 max-w-xs" style="line-height:1.7;">A cross-border network for internal communication research and practice.</p>
+      </div>
+
+      <div>
+        <div class="tag tag-gold inline-block mb-5" style="background:rgba(242,183,67,0.16); color:#F2B743;">Explore</div>
+        <ul class="flex flex-col gap-3">
+          <li><a href="../publications.html" class="text-powder hover:text-white transition-colors">Publications</a></li>
+          <li><a href="../events.html" class="text-powder hover:text-white transition-colors">Events</a></li>
+          <li><a href="../research.html" class="text-powder hover:text-white transition-colors">Research</a></li>
+          <li><a href="../about.html" class="text-powder hover:text-white transition-colors">About</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="tag tag-gold inline-block mb-5" style="background:rgba(242,183,67,0.16); color:#F2B743;">Connect</div>
+        <a href="https://www.linkedin.com/groups/13196156/" target="_blank" rel="noopener" aria-label="ICRH Europe on LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors duration-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8.75h4V23h-4V8.75ZM8.5 8.75h3.83v1.95h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V23h-4v-6.7c0-1.6-.03-3.66-2.23-3.66-2.24 0-2.58 1.75-2.58 3.55V23h-4V8.75Z" transform="translate(3)"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-powder/60">
+      <span>© 2026 ICRH Europe</span>
+      <span>icrh-europe.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const panel = document.getElementById('mobilePanel');
+  const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+  const mobileSearchInput = document.getElementById('mobileSearchInput');
+  menuBtn.addEventListener('click', () => {
+    const open = panel.getAttribute('data-open') === 'true';
+    panel.setAttribute('data-open', String(!open));
+    menuBtn.setAttribute('aria-expanded', String(!open));
+  });
+  mobileSearchBtn.addEventListener('click', () => {
+    panel.setAttribute('data-open', 'true');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    window.requestAnimationFrame(() => mobileSearchInput.focus());
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    panel.setAttribute('data-open', 'false');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+<script src="../assets/js/search.js"></script>
+
+<!-- Publications filter -->
+<script>
+  const entries = Array.from(document.querySelectorAll('.pub-entry'));
+  let activeYear = 'all';
+  let authorQuery = '';
+
+  // Each filter matches a data-* attribute on .pub-entry (data-year, data-authors).
+  // To add another filter later (e.g. categories), add the attribute to each entry and a check here.
+  function applyFilters() {
+    entries.forEach(entry => {
+      const matchesYear = activeYear === 'all' || entry.dataset.year === activeYear;
+      const matchesAuthor = !authorQuery || (entry.dataset.authors || '').includes(authorQuery);
+      entry.hidden = !(matchesYear && matchesAuthor);
+    });
+
+    document.querySelectorAll('main > section').forEach(section => {
+      const total = section.querySelectorAll('.pub-entry').length;
+      const visible = section.querySelectorAll('.pub-entry:not([hidden])').length;
+      const note = section.querySelector('.no-results-note');
+      if (note) note.hidden = !(total > 0 && visible === 0);
+    });
+
+    const clearBtn = document.getElementById('clearFilters');
+    clearBtn.hidden = activeYear === 'all' && !authorQuery;
+  }
+
+  function setYear(year) {
+    activeYear = year;
+    document.querySelectorAll('[data-filter-year]').forEach(b => b.classList.toggle('is-active', b.dataset.filterYear === year));
+    applyFilters();
+  }
+
+  document.querySelectorAll('[data-filter-year]').forEach(btn => {
+    btn.addEventListener('click', () => setYear(btn.dataset.filterYear));
+  });
+
+  const authorSearch = document.getElementById('authorSearch');
+  const authorSearchClear = document.getElementById('authorSearchClear');
+  authorSearch.addEventListener('input', (e) => {
+    authorQuery = e.target.value.trim().toLowerCase();
+    authorSearchClear.hidden = !authorQuery;
+    applyFilters();
+  });
+  authorSearchClear.addEventListener('click', () => {
+    authorSearch.value = '';
+    authorQuery = '';
+    authorSearchClear.hidden = true;
+    authorSearch.focus();
+    applyFilters();
+  });
+
+  document.getElementById('clearFilters').addEventListener('click', () => {
+    setYear('all');
+    authorSearch.value = '';
+    authorQuery = '';
+    authorSearchClear.hidden = true;
+    applyFilters();
+  });
+
+  applyFilters();
+</script>
+</body>
+</html>
